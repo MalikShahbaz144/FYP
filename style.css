@@ -1,0 +1,381 @@
+/* =========================
+   Global Reset & Body
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #e0c3fc);
+    overflow-y: auto;
+}
+
+/* =========================
+   Layout & Containers
+========================= */
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* =========================
+   Typography
+========================= */
+.title, .section-title {
+    font-family: 'Dancing Script', cursive;
+    color: #5a2a4a;
+    animation: fadeIn 2s ease;
+}
+
+.title {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #6d335c;
+    margin-bottom: 40px;
+    animation: fadeIn 3s ease;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 40px;
+}
+
+.letter-box {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #5a2a4a;
+    line-height: 1.6;
+}
+
+/* =========================
+   Buttons
+========================= */
+.start-btn {
+    background: #ff5fa2;
+    color: #fff;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff85c2;
+    transition: all 0.3s ease;
+    animation: fadeIn 2s ease;
+}
+
+.start-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px #ff5fa2;
+}
+
+#yes-btn {
+    margin-top: 30px;
+    font-size: 1.3rem;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+    animation: pulseGlow 2s infinite;
+}
+
+/* =========================
+   Cards & Grid
+========================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    width: 80%;
+    max-width: 1100px;
+    margin-bottom: 60px;
+}
+
+.card, .secret-card {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    color: #5a2a4a;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    animation: fadeIn 1.5s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(255, 95, 162, 0.4);
+}
+
+.secret-card {
+    border: 2px dashed #ff5fa2;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 25px rgba(255, 95, 162, 0.6);
+    font-weight: 500;
+}
+
+.secret-card small {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.secret-card:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   Gallery / Polaroids
+========================= */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.polaroid {
+    background: #fff;
+    padding: 10px 10px 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 180px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.polaroid img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.polaroid:hover {
+    transform: rotate(-2deg) scale(1.05);
+}
+
+/* =========================
+   Proposal Section
+========================= */
+#proposal {
+    position: relative;
+    background: radial-gradient(circle, #2b0a1f, #000);
+    color: #fff;
+}
+
+.proposal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 0;
+}
+
+.proposal-title,
+.proposal-text,
+#yes-btn {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   Floating Hearts Animation
+========================= */
+.hearts::before,
+.hearts::after {
+    content: "💖 💕 💗 💘 💝";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    font-size: 2rem;
+    animation: floatHearts 15s linear infinite;
+    opacity: 0.4;
+}
+
+/* =========================
+   Modals & Secret Messages
+========================= */
+.modal, .secret-love {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal {
+    background: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    width: 60%;
+    max-width: 500px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.secret-love {
+    background: rgba(0,0,0,0.75);
+    z-index: 99999;
+}
+
+.secret-content {
+    background: linear-gradient(135deg, #ffe0f0, #fbc2eb);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: 0 0 50px rgba(255,105,180,0.8);
+    animation: popIn 0.8s ease;
+}
+
+.secret-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #5a2a4a;
+}
+
+.secret-content p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: #5a2a4a;
+    line-height: 1.6;
+}
+
+/* =========================
+   Confetti
+========================= */
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.bear-gif {
+    margin: 30px 0;
+    animation: float 4s ease-in-out infinite;
+}
+
+.bear-gif img {
+    width: 300px;
+    max-width: 90%;
+    border-radius: 20px;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.2));
+}
+
+/* Hidden by default */
+#locked-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+
+    background: linear-gradient(135deg, #ff9ec4, #ffc3e6);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.8s ease;
+
+    z-index: 9999;
+}
+
+/* When activated */
+#locked-screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.locked-content h1 {
+    font-size: 3rem;
+}
+
+.locked-content h2 {
+    font-size: 2rem;
+    margin-top: 15px;
+}
+
+
+/* Gentle floating */
+@keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+
+
+/* =========================
+   Animations
+========================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatHearts {
+    from { transform: translateY(100%); }
+    to { transform: translateY(-100%); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,105,180,0.6); }
+    50% { box-shadow: 0 0 50px rgba(255,105,180,1); }
+}
+
+@keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

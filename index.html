@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Valentine ❤️</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="bg-music" loop>
+    <source src="assets/music/love.mp3" type="audio/mpeg">
+</audio>
+    <!-- Floating Hearts -->
+    <div class="hearts"></div>
+
+    <!-- Opening Screen -->
+    <section class="screen active" id="welcome">
+        <div class="container">
+            <div class="bear-gif">
+            <img src="assets/images/bears.gif" alt="Cute Animated Bears">
+        </div>
+            <h1 class="title">For the Love of My Life 💖</h1>
+            <p class="subtitle">Happy Valentine’s Day, My Queen 👑</p>
+            
+            <button class="start-btn" onclick="goToStory()">
+                💗 Tap to Begin Our Story 💗
+            </button>
+        </div>
+    </section>
+
+    <!-- Love Story Screen -->
+    <section class="screen" id="story">
+        <h2 class="section-title">Our Love Story 💕</h2>
+
+        <div class="cards">
+    <div class="card" data-key="met">💑 The Day We Met</div>
+    <div class="card" data-key="date">💕 Our First Date</div>
+    <div class="card" data-key="funny">😂 Our Funny Moments</div>
+    <div class="card" data-key="love">❤️ Falling in Love</div>
+    <div class="card secret-card">
+        🤍 Long Press<br>
+        <small>(Something special)</small>
+    </div>
+</div>
+        <button class="start-btn" onclick="goToLetter()">
+        💖 Read My Letter 💖
+    </button>
+    </section>
+
+
+    <!-- Love Letter Screen -->
+    <section class="screen" id="letter">
+    <h2 class="section-title">A Letter From My Heart 💌</h2>
+
+    <div class="cards">
+        <div class="card letter-card">
+            <p id="letter-text"></p>
+        </div>
+    </div>
+
+</section>
+
+
+    <!-- Photo Memory Gallery Screen -->
+<section class="screen" id="gallery">
+    <h2 class="section-title">Our Memories 📸</h2>
+    <div class="gallery">
+        <!-- Example Polaroids, replace src with your images -->
+        <div class="polaroid"><img src="assets/images/photo1.jpeg" alt="Memory 1"><p>first snap of you i take also our first date💖</p></div>
+        <div class="polaroid"><img src="assets/images/photo2.jpeg" alt="Memory 2"><p>our first ring we worn💍💖</p></div>
+        <div class="polaroid"><img src="assets/images/photo3.jpeg" alt="Memory 3"><p>first androon pic💖</p></div>
+        <div class="polaroid"><img src="assets/images/photo4.jpeg" alt="Memory 4"><p>Best feeling in the world is holding your pretty hands💖</p></div>
+    </div>
+    <button class="start-btn" onclick="goToProposal()">💖 Next 💖</button>
+</section>
+
+<!-- Proposal Screen -->
+<section class="screen" id="proposal">
+    <div class="proposal-overlay"></div>
+
+    <h2 class="section-title proposal-title">
+        My Forever Valentine 💍
+    </h2>
+
+    <p class="proposal-text fade-text">
+        From this moment…<br>
+        From this heart…<br>
+        From this soul…<br><br>
+        Will you walk with me,<br>
+        love me,<br>
+        and choose me<br>
+        every day of our lives? 🤍
+    </p>
+
+    <button class="start-btn yes-glow" id="yes-btn">
+        YES, FOREVER 💖
+    </button>
+</section>
+
+
+<!-- Hidden Love Message -->
+<div id="secret-love" class="secret-love">
+    <div class="secret-content">
+        <h2>🤍 My Hidden Truth 🤍</h2>
+        <p>
+            You are not just my wife…<br>
+            You are my answered dua 🤍<br><br>
+            Allah chose you for me,<br>
+            and I choose you every single day.<br><br>
+            Forever yours,<br>
+            Shahbaz 💖
+        </p>
+        <button class="start-btn" onclick="closeSecret()">Close 💕</button>
+    </div>
+</div>
+
+<div id="memoryModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-text"></p>
+    </div>
+</div>
+
+<!-- Final Locked Screen -->
+<div id="locked-screen" class="locked-screen">
+    <div class="locked-content">
+        <div class="glow-heart">💖</div>
+        <h1>This Heart Is Taken</h1>
+        <p>Forever belongs to</p>
+        <h2>Zoha 💍 Shahbaz</h2>
+        <div class="lock-icon">🔒</div>
+    </div>
+</div>
+
+
+<!-- Confetti Canvas -->
+<canvas id="confetti"></canvas>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
